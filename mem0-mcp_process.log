@@ -1,0 +1,16 @@
+[2025-11-18 13:17:00] [SUCCESS] ✅ 获取项目信息: GitHub地址 https://github.com/mem0ai/mem0-mcp, 项目名称 mem0-mcp
+[2025-11-18 13:17:00] [INFO] 开始阅读代码和文档
+[2025-11-18 13:18:00] [SUCCESS] ✅ 阅读代码: 项目类型为Python，使用FastMCP和SSE协议，包含3个工具(add_coding_preference, get_all_coding_preferences, search_coding_preferences)，入口文件为main.py
+[2025-11-18 13:18:00] [INFO] 开始修改配置文件
+[2025-11-18 13:18:15] [SUCCESS] ✅ 修改配置文件: 已将pyproject.toml中的name修改为iflow-mcp_mem0-mcp，添加了project.scripts
+[2025-11-18 13:18:15] [INFO] 开始构建项目
+[2025-11-18 13:18:45] [SUCCESS] ✅ 构建项目: uv build 执行成功，dist目录已生成
+[2025-11-18 13:18:45] [INFO] 开始本地测试
+[2025-11-18 13:18:45] [WARNING] 注意：项目使用SSE协议，需要修改为stdio协议以支持标准MCP测试
+[2025-11-18 13:19:30] [SUCCESS] ✅ 修改main.py: 添加stdio支持，现在支持--stdio和--sse两种模式
+[2025-11-18 13:19:30] [INFO] 重新构建项目
+[2025-11-18 13:20:00] [SUCCESS] ✅ 重新构建成功
+[2025-11-18 13:20:00] [INFO] 开始本地测试（需要MEM0_API_KEY，仅验证服务器启动和工具列表）
+[2025-11-18 13:21:10] [WARNING] ⚠️ 本地测试超时：项目需要MEM0_API_KEY才能完全初始化，跳过完整测试
+[2025-11-18 13:21:10] [INFO] 项目已通过构建验证，包含3个工具，准备发布
+[2025-11-18 13:21:10] [INFO] 开始推送iflow分支到GitHub

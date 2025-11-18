@@ -152,17 +152,37 @@ def create_starlette_app(mcp_server: Server, *, debug: bool = False) -> Starlett
     )
 
 
+def main():
+    """Main entry point for stdio mode."""
+    import asyncio
+    from mcp.server.stdio import stdio_server
+
+    async def run_stdio():
+        async with stdio_server() as (read_stream, write_stream):
+            await mcp.run(
+                read_stream,
+                write_stream,
+                mcp.create_initialization_options()
+            )
+
+    asyncio.run(run_stdio())
+
 if __name__ == "__main__":
-    mcp_server = mcp._mcp_server
-
     import argparse
+    import sys
 
-    parser = argparse.ArgumentParser(description='Run MCP SSE-based server')
-    parser.add_argument('--host', default='0.0.0.0', help='Host to bind to')
-    parser.add_argument('--port', type=int, default=8080, help='Port to listen on')
+    parser = argparse.ArgumentParser(description='Run MCP server')
+    parser.add_argument('--stdio', action='store_true', help='Run in stdio mode (default)')
+    parser.add_argument('--sse', action='store_true', help='Run in SSE mode')
+    parser.add_argument('--host', default='0.0.0.0', help='Host to bind to (SSE mode only)')
+    parser.add_argument('--port', type=int, default=8080, help='Port to listen on (SSE mode only)')
     args = parser.parse_args()
 
-    # Bind SSE request handling to MCP server
-    starlette_app = create_starlette_app(mcp_server, debug=True)
-
-    uvicorn.run(starlette_app, host=args.host, port=args.port)
+    # Default to stdio mode if no mode specified
+    if not args.sse:
+        main()
+    else:
+        # SSE mode
+        mcp_server = mcp._mcp_server
+        starlette_app = create_starlette_app(mcp_server, debug=True)
+        uvicorn.run(starlette_app, host=args.host, port=args.port)
